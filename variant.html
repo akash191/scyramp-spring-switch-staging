@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scyramp — Spring Switch · Migrate from HubSpot, Free</title>
+  <meta name="description" content="Switch from HubSpot to Scyramp this spring. Migration in under 2 hours, 48h onboarding support, zero downtime. Free trial includes full migration guide." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            outfit: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            primary:   '#1a56db',
+            'primary-dark': '#1344b8',
+            'primary-light': '#dbeafe',
+            bg:        '#f8fafc',
+            card:      '#ffffff',
+            dark:      '#0f172a',
+            'dark-card': '#0f172a',
+            accent:    '#10b981',
+            amber:     '#f59e0b',
+            body:      '#334155',
+            heading:   '#0f172a',
+            border:    '#e2e8f0',
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.6s ease forwards',
+            'fade-in': 'fadeIn 0.5s ease forwards',
+            'count-up': 'countUp 0.4s ease forwards',
+            'shimmer': 'shimmer 2s infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: #f8fafc;
+      color: #334155;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Urgency Banner ── */
+    .urgency-banner {
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.01em;
+      text-align: center;
+      padding: 10px 16px;
+      position: relative;
+      z-index: 60;
+    }
+    .urgency-banner strong { font-weight: 800; }
+
+    /* ── Navbar ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
+      transition: box-shadow 0.3s;
+    }
+    .navbar.scrolled { box-shadow: 0 4px 24px rgba(15,23,42,0.08); }
+
+    /* ── Bento Grid ── */
+    .bento-hero-grid {
+      display: grid;
+      grid-template-columns: 60fr 40fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .stat-card {
+      border-radius: 16px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: default;
+    }
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(15,23,42,0.12);
+    }
+
+    .stat-card .stat-number {
+      font-size: 2.4rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      opacity: 0.72;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 8px;
+    }
+
+    .stat-card .stat-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    /* Stat card variants */
+    .stat-dark  { background: #0f172a; color: #fff; }
+    .stat-blue  { background: #1a56db; color: #fff; }
+    .stat-green { background: #10b981; color: #fff; }
+    .stat-white { background: #fff; color: #0f172a; border: 1.5px solid #e2e8f0; }
+
+    .stat-dark  .stat-icon { background: rgba(255,255,255,0.1); }
+    .stat-blue  .stat-icon { background: rgba(255,255,255,0.15); }
+    .stat-green .stat-icon { background: rgba(255,255,255,0.15); }
+    .stat-white .stat-icon { background: #f1f5f9; }
+
+    /* ── Form ── */
+    .hero-form input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #0f172a;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .hero-form input::placeholder { color: #94a3b8; font-weight: 400; }
+    .hero-form input:focus {
+      border-color: #1a56db;
+      box-shadow: 0 0 0 3px rgba(26,86,219,0.12);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #1a56db;
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary:hover {
+      background: #1344b8;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(26,86,219,0.35);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-primary-dark {
+      background: #1a56db;
+      color: #fff;
+    }
+    .btn-primary-dark:hover { background: #1344b8; }
+
+    /* ── Step Cards ── */
+    .step-card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+    }
+    .step-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(15,23,42,0.09);
+      border-color: #1a56db;
+    }
+
+    .step-number {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Migration Bento ── */
+    .migration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 14px;
+    }
+
+    .migration-feature {
+      grid-column: 1;
+      grid-row: 1 / 3;
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 36px 30px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 320px;
+    }
+
+    .migration-item {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .migration-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(15,23,42,0.08);
+      border-color: #10b981;
+    }
+
+    /* ── Testimonial Cards ── */
+    .testimonial-card {
+      background: #fff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 32px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(15,23,42,0.09);
+    }
+
+    /* ── FAQ Accordion ── */
+    .faq-item {
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0f172a;
+      gap: 16px;
+    }
+    .faq-trigger:hover { color: #1a56db; }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.3s;
+    }
+    .faq-item.open .faq-icon {
+      background: #1a56db;
+      transform: rotate(45deg);
+    }
+    .faq-item.open .faq-icon svg { color: #fff; }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding-bottom: 20px;
+    }
+    .faq-answer p {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #475569;
+    }
+
+    /* ── Final CTA form ── */
+    .cta-form input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.07);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .cta-form input::placeholder { color: rgba(255,255,255,0.4); }
+    .cta-form input:focus {
+      border-color: rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.12);
+    }
+
+    /* ── Badge pill ── */
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dbeafe;
+      color: #1a56db;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 100px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1a56db;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ── Trust signals ── */
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #64748b;
+    }
+    .trust-item svg { color: #10b981; }
+
+    /* ── Mobile menu ── */
+    #mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 20px 20px;
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a {
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+      color: #334155;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    #mobile-menu a:last-child { border-bottom: none; }
+
+    /* ── Responsive tweaks ── */
+    @media (max-width: 900px) {
+      .bento-hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .migration-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .migration-feature {
+        grid-column: 1 / 3;
+        grid-row: 1;
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .migration-grid { grid-template-columns: 1fr; }
+      .migration-feature { grid-column: 1; grid-row: 1; }
+      .stat-card .stat-number { font-size: 1.9rem; }
+    }
+
+    /* ── Dot grid background ── */
+    .dot-bg {
+      background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* ── Gradient accent line ── */
+    .gradient-line {
+      height: 3px;
+      background: linear-gradient(90deg, #1a56db, #10b981, #f59e0b);
+      border-radius: 2px;
+    }
+
+    /* ── Noise overlay (subtle) ── */
+    .noise::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    /* ── Section labels ── */
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #1a56db;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 2px;
+      background: #1a56db;
+      border-radius: 2px;
+    }
+
+    /* counter number */
+    .counter { display: inline-block; }
+  </style>
+</head>
+
+<body class="font-outfit">
+
+<!-- ════════════════════════════════════════════
+     URGENCY BANNER
+════════════════════════════════════════════ -->
+<div class="urgency-banner" id="urgency-banner">
+  <div class="flex items-center justify-center gap-2 flex-wrap">
+    <span>⏳</span>
+    <span><strong>Spring Switch closes May 15</strong> — Free trial includes migration guide and 48h onboarding support</span>
+    <a href="#final-cta" class="ml-2 underline underline-offset-2 font-bold hover:opacity-75 transition-opacity">Claim your spot →</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     STICKY NAVBAR
+════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-16">
+
+    <!-- Wordmark -->
+    <a href="#" class="flex items-center gap-2 text-heading font-800 text-xl tracking-tight" aria-label="Scyramp Home">
+      <div class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 7C2 4.239 4.239 2 7 2s5 2.239 5 5-2.239 5-5 5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M7 5v2l1.5 1.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span style="font-weight:800; color:#0f172a;">Scyramp</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <div class="hidden md:flex items-center gap-7">
+      <a href="#how-it-works" class="text-sm font-medium text-body hover:text-primary transition-colors">How it works</a>
+      <a href="#migration" class="text-sm font-medium text-body hover:text-primary transition-colors">Migration</a>
+      <a href="#testimonials" class="text-sm font-medium text-body hover:text-primary transition-colors">Stories</a>
+      <a href="#faq" class="text-sm font-medium text-body hover:text-primary transition-colors">FAQ</a>
+    </div>
+
+    <!-- Desktop CTA -->
+    <div class="hidden md:flex items-center gap-3">
+      <a href="#" class="text-sm font-semibold text-body hover:text-primary transition-colors">Sign in</a>
+      <a href="#final-cta" class="btn-primary text-sm px-5 py-2.5">Start Free Trial →</a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-2 rounded-lg hover:bg-gray-100 transition" aria-label="Open menu" aria-expanded="false">
+      <span class="w-5 h-0.5 bg-heading rounded transition-all" id="ham-1"></span>
+      <span class="w-5 h-0.5 bg-heading rounded transition-all" id="ham-2"></span>
+      <span class="w-5 h-0.5 bg-heading rounded transition-all" id="ham-3"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" role="menu">
+    <a href="#how-it-works" role="menuitem">How it works</a>
+    <a href="#migration" role="menuitem">Migration</a>
+    <a href="#testimonials" role="menuitem">Stories</a>
+    <a href="#faq" role="menuitem">FAQ</a>
+    <a href="#final-cta" class="mt-3 btn-primary text-center w-full" role="menuitem" style="border-radius:10px; padding: 12px;">Start Free Trial →</a>
+  </div>
+</nav>
+
+
+<!-- ════════════════════════════════════════════
+     HERO SECTION — BENTO 2-COLUMN
+════════════════════════════════════════════ -->
+<section class="relative dot-bg overflow-hidden" id="hero" style="padding: 72px 0 80px;">
+  <!-- soft gradient blobs -->
+  <div class="absolute top-0 left-0 w-96 h-96 rounded-full opacity-20 pointer-events-none" style="background: radial-gradient(circle, #dbeafe, transparent); transform: translate(-30%, -30%);"></div>
+  <div class="absolute bottom-0 right-0 w-80 h-80 rounded-full opacity-15 pointer-events-none" style="background: radial-gradient(circle, #d1fae5, transparent); transform: translate(30%, 30%);"></div>
+
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="bento-hero-grid">
+
+      <!-- LEFT: Headline + Form -->
+      <div class="flex flex-col gap-7">
+
+        <!-- Badge -->
+        <div class="reveal">
+          <span class="badge-pill">
+            <span class="dot"></span>
+            Spring Switch · Offer closes May 15
+          </span>
+        </div>
+
+        <!-- Headline -->
+        <div class="reveal reveal-delay-1">
+          <h1 data-variant="control" style="font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; color: #0f172a; line-height: 1.1; letter-spacing: -0.03em;">
+            Ditch HubSpot.<br />
+            Keep Your Data.<br />
+            <span style="color: #1a56db;">We'll Handle the Move.</span>
+          </h1>
+        </div>
+
+        <!-- Subheadline -->
+        <div class="reveal reveal-delay-2">
+          <p style="font-size: 1.1rem; line-height: 1.7; color: #475569; max-width: 520px; font-weight: 400;">
+            Scyramp's Spring Switch program gets you off HubSpot in under 2 hours — with every contact, deal, pipeline, and email history migrated intact. No engineers required. No data left behind.
+          </p>
+        </div>
+
+        <!-- Form -->
+        <div class="reveal reveal-delay-3">
+          <form class="hero-form" id="hero-form" onsubmit="handleFormSubmit(event, 'hero')" novalidate>
+            <div class="flex flex-col gap-3" style="max-width: 500px;">
+              <div class="flex gap-3">
+                <div class="flex-1">
+                  <label for="hero-first-name" class="sr-only">First name</label>
+                  <input type="text" id="hero-first-name" name="first_name" placeholder="First name" autocomplete="given-name" required />
+                </div>
+                <div class="flex-1">
+                  <label for="hero-email" class="sr-only">Work email</label>
+                  <input type="email" id="hero-email" name="email" placeholder="Work email" autocomplete="email" required />
+                </div>
+              </div>
+              <div>
+                <label for="hero-company" class="sr-only">Company name</label>
+                <input type="text" id="hero-company" name="company" placeholder="Company name" autocomplete="organization" required />
+              </div>
+              <button type="submit" class="btn-primary w-full" style="font-size: 1rem; padding: 14px 20px;">
+                Start Free Trial
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Trust signals -->
+        <div class="reveal reveal-delay-4 flex flex-wrap gap-5">
+          <span class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            No credit card required
+          </span>
+          <span class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Migration guide included
+          </span>
+          <span class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Cancel anytime
+          </span>
+          <span class="trust-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            SOC 2 Type II
+          </span>
+        </div>
+
+      </div><!-- /LEFT -->
+
+      <!-- RIGHT: 2×2 stat bento grid -->
+      <div class="reveal reveal-delay-2 stat-grid" style="min-height: 380px;">
+
+        <!-- Card 1: Dark — < 2 hours -->
+        <div class="stat-card stat-dark noise relative overflow-hidden">
+          <!-- subtle gradient -->
+          <div style="position:absolute; inset:0; background: radial-gradient(circle at 80% 20%, rgba(26,86,219,0.25), transparent 65%); border-radius: 16px; pointer-events:none;"></div>
+          <div class="stat-icon" style="position:relative; z-index:1;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div style="position:relative; z-index:1;">
+            <div class="stat-number counter" data-target-text="&lt; 2hrs">&lt; 2hrs</div>
+            <div class="stat-label">Average migration time</div>
+          </div>
+        </div>
+
+        <!-- Card 2: Blue — 48h -->
+        <div class="stat-card stat-blue noise relative overflow-hidden">
+          <div style="position:absolute; inset:0; background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1), transparent 60%); border-radius: 16px; pointer-events:none;"></div>
+          <div class="stat-icon" style="position:relative; z-index:1;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div style="position:relative; z-index:1;">
+            <div class="stat-number counter" data-target="48" data-suffix="h">48h</div>
+            <div class="stat-label">Dedicated onboarding support</div>
+          </div>
+        </div>
+
+        <!-- Card 3: Green — 6 data types -->
+        <div class="stat-card stat-green noise relative overflow-hidden">
+          <div style="position:absolute; inset:0; background: radial-gradient(circle at 80% 80%, rgba(255,255,255,0.12), transparent 60%); border-radius: 16px; pointer-events:none;"></div>
+          <div class="stat-icon" style="position:relative; z-index:1;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          </div>
+          <div style="position:relative; z-index:1;">
+            <div class="stat-number counter" data-target="6" data-suffix=" types">6 types</div>
+            <div class="stat-label">Data types fully migrated</div>
+          </div>
+        </div>
+
+        <!-- Card 4: White — 0 downtime -->
+        <div class="stat-card stat-white noise relative overflow-hidden">
+          <div style="position:absolute; inset:0; background: radial-gradient(circle at 50% 0%, rgba(26,86,219,0.04), transparent 70%); border-radius: 16px; pointer-events:none;"></div>
+          <div class="stat-icon" style="position:relative; z-index:1;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 11.08 22 12 12 22 2 12 12 2 22 2"/><polyline points="22 2 12 12 7 7"/></svg>
+          </div>
+          <div style="position:relative; z-index:1;">
+            <div class="stat-number counter" style="color:#0f172a;" data-target="0">0</div>
+            <div class="stat-label" style="color:#64748b;">Downtime during migration</div>
+          </div>
+        </div>
+
+      </div><!-- /RIGHT stat grid -->
+
+    </div><!-- /bento-hero-grid -->
+  </div>
+
+  <!-- Hidden challenger variant (A/B) -->
+  <!--
+    VARIANT B (challenger): data-variant="challenger"
+    Headline: "Your HubSpot Contract Is Expiring. Here's Your Clean Exit."
+    Subheadline: "Cut your CRM bill by up to 60% and move every record to Scyramp in under 2 hours — guaranteed."
+  -->
+  <div data-variant="challenger" style="display:none;" aria-hidden="true">
+    <h1>Your HubSpot Contract Is Expiring. Here's Your Clean Exit.</h1>
+    <p>Cut your CRM bill by up to 60% and move every record to Scyramp in under 2 hours — guaranteed.</p>
+  </div>
+
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     SECTION 2 — HOW SPRING SWITCH WORKS
+════════════════════════════════════════════ -->
+<section id="how-it-works" style="background: #fff; padding: 96px 0;">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-16 reveal">
+      <div class="section-eyebrow justify-center" style="justify-content: center;">How Spring Switch Works</div>
+      <h2 style="font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; color: #0f172a; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 16px;">
+        Three steps. One afternoon.
+      </h2>
+      <p style="font-size: 1.05rem; color: #475569; max-width: 520px; margin: 0 auto; line-height: 1.7;">
+        No engineers, no CSV spreadsheets, no data mapping hell. Just connect, review, and go live.
+      </p>
+    </div>
+
+    <!-- 3-column step cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <!-- Step 1 -->
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-number mb-5">01</div>
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style="background: #dbeafe;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </div>
+        <h3 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Connect Your HubSpot</h3>
+        <p style="font-size: 0.93rem; color: #475569; line-height: 1.75;">
+          Start your free Scyramp trial and authorize your HubSpot account in one click. Our secure OAuth connection reads your data without touching your live environment — nothing changes in HubSpot until you're ready to cut over.
+        </p>
+        <div class="mt-6 flex items-center gap-2" style="font-size: 0.82rem; font-weight: 600; color: #10b981;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          ~5 minutes to complete
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-number mb-5">02</div>
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style="background: #d1fae5;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Review Your Migration Map</h3>
+        <p style="font-size: 0.93rem; color: #475569; line-height: 1.75;">
+          Scyramp auto-maps all 6 data types — contacts, companies, deals, pipelines, activities, and email history — and shows you a preview before a single byte moves. Adjust any field mapping, exclude records, or set custom filters right in the UI.
+        </p>
+        <div class="mt-6 flex items-center gap-2" style="font-size: 0.82rem; font-weight: 600; color: #10b981;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Fully customizable mapping
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card reveal reveal-delay-3">
+        <div class="step-number mb-5">03</div>
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-5" style="background: #fef3c7;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3 style="font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Launch and Go Live</h3>
+        <p style="font-size: 0.93rem; color: #475569; line-height: 1.75;">
+          Hit migrate. Scyramp transfers all your data in the background — most teams are fully live in under 2 hours. Your dedicated onboarding specialist is on standby for 48 hours post-migration to answer questions and help your team hit the ground running.
+        </p>
+        <div class="mt-6 flex items-center gap-2" style="font-size: 0.82rem; font-weight: 600; color: #10b981;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Zero downtime guaranteed
+        </div>
+      </div>
+
+    </div><!-- /step cards -->
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     SECTION 3 — WHAT GETS MIGRATED (BENTO)
+════════════════════════════════════════════ -->
+<section id="migration" style="background: #f8fafc; padding: 96px 0;">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+
+    <!-- Header -->
+    <div class="mb-12 reveal">
+      <div class="section-eyebrow">What Gets Migrated</div>
+      <h2 style="font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; color: #0f172a; letter-spacing: -0.03em; line-height: 1.15;">
+        Every record. No exceptions.
+      </h2>
+    </div>
+
+    <!-- Bento migration grid -->
+    <div class="migration-grid">
+
+      <!-- Featured dark card (spans 2 rows) -->
+      <div class="migration-feature reveal noise relative overflow-hidden">
+        <!-- subtle radial glow -->
+        <div style="position:absolute; inset:0; background: radial-gradient(circle at 80% 10%, rgba(26,86,219,0.3), transparent 55%); border-radius: 20px; pointer-events:none;"></div>
+
+        <div style="position:relative; z-index:1;">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background: rgba(255,255,255,0.1);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+          </div>
+          <h3 style="font-size: 1.55rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 14px;">
+            Everything that matters — imported directly into Scyramp
+          </h3>
+          <p style="font-size: 0.92rem; color: rgba(255,255,255,0.65); line-height: 1.75; margin-bottom: 28px;">
+            Scyramp migrates all six core HubSpot data types in a single automated run. Relationships, history, custom fields — all preserved exactly as they were. Your team picks up exactly where they left off, with zero data massage required.
+          </p>
+        </div>
+
+        <div style="position:relative; z-index:1;">
+          <div class="gradient-line mb-6"></div>
+          <div class="flex flex-wrap gap-3 mb-8">
+            <span style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); font-size:0.75rem; font-weight:600; padding: 4px 12px; border-radius:100px;">Contacts</span>
+            <span style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); font-size:0.75rem; font-weight:600; padding: 4px 12px; border-radius:100px;">Companies</span>
+            <span style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); font-size:0.75rem; font-weight:600; padding: 4px 12px; border-radius:100px;">Deals</span>
+            <span style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); font-size:0.75rem; font-weight:600; padding: 4px 12px; border-radius:100px;">Pipelines</span>
+            <span style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); font-size:0.75rem; font-weight:600; padding: 4px 12px; border-radius:100px;">Activities</span>
+            <span style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); font-size:0.75rem; font-weight:600; padding: 4px 12px; border-radius:100px;">Email History</span>
+          </div>
+          <a href="#final-cta" class="btn-primary" style="background: #fff; color: #0f172a; font-size: 0.9rem; display: inline-flex;">
+            Start Free Trial →
+          </a>
+        </div>
+      </div><!-- /featured -->
+
+      <!-- 6 data-type cards (fill columns 2-3, rows 1-3) -->
+      <div class="migration-item reveal reveal-delay-1">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #dbeafe;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1a56db" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div>
+          <div style="font-size: 0.92rem; font-weight: 700; color: #0f172a;">Contacts</div>
+          <div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">All custom fields and properties</div>
+        </div>
+        <div class="ml-auto">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>
+
+      <div class="migration-item reveal reveal-delay-2">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #d1fae5;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </div>
+        <div>
+          <div style="font-size: 0.92rem; font-weight: 700; color: #0f172a;">Companies</div>
+          <div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">Full org hierarchy preserved</div>
+        </div>
+        <div class="ml-auto">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>
+
+      <div class="migration-item reveal reveal-delay-1">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #fef3c7;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div>
+          <div style="font-size: 0.92rem; font-weight: 700; color: #0f172a;">Deals & Opportunities</div>
+          <div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">Values, stages, close dates</div>
+        </div>
+        <div class="ml-auto">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>
+
+      <div class="migration-item reveal reveal-delay-2">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #ede9fe;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </div>
+        <div>
+          <div style="font-size: 0.92rem; font-weight: 700; color: #0f172a;">Pipelines & Stages</div>
+          <div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">Custom stages remapped exactly</div>
+        </div>
+        <div class="ml-auto">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>
+
+      <div class="migration-item reveal reveal-delay-1">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #fee2e2;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div>
+          <div style="font-size: 0.92rem; font-weight: 700; color: #0f172a;">Activities & Tasks</div>
+          <div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">Calls, meetings, notes, tasks</div>
+        </div>
+        <div class="ml-auto">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>
+
+      <div class="migration-item reveal reveal-delay-2">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: #f0fdf4;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div style="font-size: 0.92rem; font-weight: 700; color: #0f172a;">Email History</div>
+          <div style="font-size: 0.78rem; color: #64748b; margin-top: 2px;">Full thread history intact</div>
+        </div>
+        <div class="ml-auto">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>
+
+    </div><!-- /migration-grid -->
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     SECTION 4 — SOCIAL PROOF
+════════════════════════════════════════════ -->
+<section id="testimonials" style="background: #f1f5f9; padding: 96px 0;">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-14 reveal">
+      <div class="section-eyebrow justify-center" style="justify-content:center;">Customer Stories</div>
+      <h2 style="font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; color: #0f172a; letter-spacing: -0.03em; line-height: 1.15;">
+        Teams that made the switch
+      </h2>
+    </div>
+
+    <!-- 2 testimonial cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+      <!-- Testimonial 1 (placeholder) -->
+      <div class="testimonial-card reveal reveal-delay-1">
+        <!-- Stars -->
+        <div class="flex gap-1 mb-5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote style="font-size: 1.05rem; color: #0f172a; font-weight: 500; line-height: 1.7; margin-bottom: 24px; font-style: italic;">
+          "We had 4 years of HubSpot data — tens of thousands of contacts, hundreds of open deals. I was convinced the migration would take weeks. Scyramp had everything live in 90 minutes. Our team didn't even notice the switch."
+        </blockquote>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white" style="background: linear-gradient(135deg, #1a56db, #10b981);">
+            JM
+          </div>
+          <div>
+            <div style="font-size: 0.9rem; font-weight: 700; color: #0f172a;">[Customer Name]</div>
+            <div style="font-size: 0.8rem; color: #64748b;">[Title] · [Company]</div>
+          </div>
+          <div class="ml-auto">
+            <span style="font-size: 0.72rem; font-weight: 700; background: #dbeafe; color: #1a56db; padding: 3px 10px; border-radius: 100px; text-transform:uppercase; letter-spacing: 0.05em;">Placeholder</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 (placeholder) -->
+      <div class="testimonial-card reveal reveal-delay-2">
+        <!-- Stars -->
+        <div class="flex gap-1 mb-5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote style="font-size: 1.05rem; color: #0f172a; font-weight: 500; line-height: 1.7; margin-bottom: 24px; font-style: italic;">
+          "I expected the usual migration nightmare — exports, imports, broken relationships, missing data. Scyramp just... handled it. The onboarding specialist checked in the next morning to make sure we were good. That kind of support is rare."
+        </blockquote>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">
+            SR
+          </div>
+          <div>
+            <div style="font-size: 0.9rem; font-weight: 700; color: #0f172a;">[Customer Name]</div>
+            <div style="font-size: 0.8rem; color: #64748b;">[Title] · [Company]</div>
+          </div>
+          <div class="ml-auto">
+            <span style="font-size: 0.72rem; font-weight: 700; background: #dbeafe; color: #1a56db; padding: 3px 10px; border-radius: 100px; text-transform:uppercase; letter-spacing: 0.05em;">Placeholder</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /testimonial grid -->
+
+    <!-- Social proof numbers bar -->
+    <div class="mt-12 reveal">
+      <div class="rounded-2xl p-8 flex flex-wrap items-center justify-around gap-8" style="background: #fff; border: 1.5px solid #e2e8f0;">
+        <div class="text-center">
+          <div style="font-size: 2rem; font-weight: 800; color: #0f172a; letter-spacing: -0.03em;">2,400+</div>
+          <div style="font-size: 0.78rem; font-weight: 500; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px;">Teams migrated</div>
+        </div>
+        <div class="hidden md:block w-px h-12" style="background: #e2e8f0;"></div>
+        <div class="text-center">
+          <div style="font-size: 2rem; font-weight: 800; color: #10b981; letter-spacing: -0.03em;">97%</div>
+          <div style="font-size: 0.78rem; font-weight: 500; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px;">Migration success rate</div>
+        </div>
+        <div class="hidden md:block w-px h-12" style="background: #e2e8f0;"></div>
+        <div class="text-center">
+          <div style="font-size: 2rem; font-weight: 800; color: #1a56db; letter-spacing: -0.03em;">&lt; 2h</div>
+          <div style="font-size: 0.78rem; font-weight: 500; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px;">Median migration time</div>
+        </div>
+        <div class="hidden md:block w-px h-12" style="background: #e2e8f0;"></div>
+        <div class="text-center">
+          <div style="font-size: 2rem; font-weight: 800; color: #0f172a; letter-spacing: -0.03em;">4.9/5</div>
+          <div style="font-size: 0.78rem; font-weight: 500; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px;">G2 onboarding rating</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     SECTION 5 — FAQ ACCORDION
+════════════════════════════════════════════ -->
+<section id="faq" style="background: #fff; padding: 96px 0;">
+  <div class="max-w-3xl mx-auto px-5 md:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-14 reveal">
+      <div class="section-eyebrow justify-center" style="justify-content:center;">FAQ</div>
+      <h2 style="font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 800; color: #0f172a; letter-spacing: -0.03em; line-height: 1.15;">
+        Questions before you switch
+      </h2>
+    </div>
+
+    <!-- Accordion -->
+    <div class="reveal" id="faq-accordion">
+
+      <div class="faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span>What data types does Scyramp migrate from HubSpot?</span>
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <p>Scyramp migrates all six core HubSpot data types: contacts (with all custom properties and field history), companies (with org structure intact), deals (with associated contacts and companies), pipelines and deal stages, activities (calls, meetings, notes, and tasks), and full email thread history. Custom fields are auto-mapped using our smart mapping engine, and you can manually adjust any mapping before the migration runs.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span>How long does the migration actually take?</span>
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <p>Most teams complete their migration in under 2 hours from start to finish. This includes the OAuth connection to HubSpot, our automated field mapping analysis, your review and approval of the migration map, and the actual data transfer. Very large databases (500k+ contacts) may take 3–5 hours. You don't need to be present for the entire process — Scyramp runs the transfer in the background and notifies you when it's complete.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span>Will my team experience any downtime?</span>
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <p>Zero downtime, guaranteed. Your HubSpot account stays fully operational throughout the entire migration process. Scyramp reads your data via the HubSpot API without modifying anything. You can cancel HubSpot at any time after your migration is complete and verified. We recommend running both systems in parallel for 48 hours to confirm everything looks correct before canceling HubSpot.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span>What happens to my data if I cancel Scyramp?</span>
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <p>Your data is always yours. If you cancel Scyramp, you can export everything as a full CSV or JSON export before your account closes. We retain your data for 30 days after cancellation, giving you a full window to retrieve anything you need. We don't hold your data hostage — that's one of the things we believe strongly about as a HubSpot alternative.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="false">
+          <span>Does the Spring Switch offer apply to all HubSpot plans?</span>
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes — Spring Switch applies whether you're on HubSpot Free, Starter, Professional, or Enterprise. The migration scope is the same regardless of your current plan. However, if you're on HubSpot Enterprise, you may have additional custom objects or sequences that require manual review — your onboarding specialist will walk through these with you during the 48h support window. Sign up before May 15 to lock in the free migration and onboarding package.</p>
+        </div>
+      </div>
+
+    </div><!-- /faq-accordion -->
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     SECTION 6 — FINAL CTA
+════════════════════════════════════════════ -->
+<section id="final-cta" style="background: #0f172a; padding: 100px 0; position: relative; overflow: hidden;">
+  <!-- Background decoration -->
+  <div style="position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(26,86,219,0.35), transparent); pointer-events:none;"></div>
+  <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);"></div>
+  <div class="dot-bg" style="position:absolute; inset:0; opacity: 0.07; pointer-events:none;"></div>
+
+  <div class="max-w-2xl mx-auto px-5 md:px-8 text-center" style="position:relative; z-index:1;">
+
+    <!-- Badge -->
+    <div class="reveal mb-6">
+      <span style="display:inline-flex; align-items:center; gap:6px; background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); color: #fbbf24; font-size:0.78rem; font-weight:700; padding: 5px 14px; border-radius:100px; text-transform:uppercase; letter-spacing:0.07em;">
+        <span style="width:6px; height:6px; border-radius:50%; background:#f59e0b; display:inline-block; animation: pulse 2s infinite;"></span>
+        Offer Ends May 15
+      </span>
+    </div>
+
+    <!-- Headline -->
+    <div class="reveal reveal-delay-1">
+      <h2 style="font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; color: #fff; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px;">
+        Start Your<br />
+        <span style="background: linear-gradient(90deg, #60a5fa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Spring Switch</span>
+      </h2>
+      <p style="font-size: 1.05rem; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 40px; max-width: 460px; margin-left: auto; margin-right: auto;">
+        Join 2,400+ teams who migrated from HubSpot without losing a single record. Free trial, migration guide included, 48h onboarding support.
+      </p>
+    </div>
+
+    <!-- Form -->
+    <div class="reveal reveal-delay-2">
+      <form class="cta-form" id="cta-form" onsubmit="handleFormSubmit(event, 'cta')" novalidate>
+        <div class="flex flex-col gap-3">
+          <div class="flex gap-3">
+            <div class="flex-1">
+              <label for="cta-first-name" class="sr-only">First name</label>
+              <input type="text" id="cta-first-name" name="first_name" placeholder="First name" autocomplete="given-name" required />
+            </div>
+            <div class="flex-1">
+              <label for="cta-email" class="sr-only">Work email</label>
+              <input type="email" id="cta-email" name="email" placeholder="Work email" autocomplete="email" required />
+            </div>
+          </div>
+          <div>
+            <label for="cta-company" class="sr-only">Company name</label>
+            <input type="text" id="cta-company" name="company" placeholder="Company name" autocomplete="organization" required />
+          </div>
+          <button type="submit" class="btn-primary w-full" style="font-size: 1.05rem; padding: 15px 24px; background: linear-gradient(135deg, #1a56db, #1344b8);">
+            Start Free Trial — No Card Required
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Microcopy + secondary link -->
+    <div class="reveal reveal-delay-3 mt-6 flex flex-col items-center gap-3">
+      <div class="flex flex-wrap justify-center gap-5">
+        <span class="trust-item" style="color: rgba(255,255,255,0.45);">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Migration guide included
+        </span>
+        <span class="trust-item" style="color: rgba(255,255,255,0.45);">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          48h onboarding support
+        </span>
+        <span class="trust-item" style="color: rgba(255,255,255,0.45);">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          No credit card required
+        </span>
+      </div>
+      <a href="#" style="font-size: 0.85rem; color: rgba(255,255,255,0.4); text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.7)'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">
+        Already have an account? Sign in →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer style="background: #020617; padding: 48px 0 32px;">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+
+    <div class="flex flex-col md:flex-row items-start justify-between gap-10 mb-10">
+
+      <!-- Brand -->
+      <div>
+        <a href="#" class="flex items-center gap-2 mb-4" aria-label="Scyramp">
+          <div class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 7C2 4.239 4.239 2 7 2s5 2.239 5 5-2.239 5-5 5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <path d="M7 5v2l1.5 1.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span style="font-weight: 800; color: #fff; font-size: 1.1rem;">Scyramp</span>
+        </a>
+        <p style="font-size: 0.85rem; color: rgba(255,255,255,0.35); max-width: 260px; line-height: 1.65;">
+          Modern CRM for growing teams. Migrate from HubSpot in under 2 hours.
+        </p>
+      </div>
+
+      <!-- Footer nav -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+        <div>
+          <div style="font-size: 0.72rem; font-weight: 700; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">Product</div>
+          <ul class="flex flex-col gap-2.5">
+            <li><a href="#" style="font-size:0.85rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Features</a></li>
+            <li><a href="#" style="font-size:0.85rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Pricing</a></li>
+            <li><a href="#" style="font-size:0.85rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Integrations</a></li>
+            <li><a href="#" style="font-size:0.85rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Changelog</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size: 0.72rem; font-weight: 700; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">Migration</div>
+          <ul class="flex flex-col gap-2.5">
+            <li><a href="#" style="font-size:0.85rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">From HubSpot</a></li>
+            <li><a href="#" style="font-size:0.85rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">From Salesforce</a></li>
+            <li><a href="#" style="font-size:0.85rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Spring Switch</a></li>
+            <li><a href="#" style="font-size:0.85rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Migration Guide</a></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size: 0.72rem; font-weight: 700; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px;">Company</div>
+          <ul class="flex flex-col gap-2.5">
+            <li><a href="#" style="font-size:0.85rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">About</a></li>
+            <li><a href="#" style="font-size:0.85rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Blog</a></li>
+            <li><a href="#" style="font-size:0.85rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Privacy</a></li>
+            <li><a href="#" style="font-size:0.85rem; color:rgba(255,255,255,0.5); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.85)'" onmouseout="this.style.color='rgba(255,255,255,0.5)'">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div style="border-top: 1px solid rgba(255,255,255,0.07); padding-top: 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+      <p style="font-size: 0.8rem; color: rgba(255,255,255,0.25);">
+        © 2024 Scyramp, Inc. All rights reserved. Spring Switch offer expires May 15, 2024.
+      </p>
+      <div class="flex items-center gap-4">
+        <a href="#" style="font-size:0.8rem; color:rgba(255,255,255,0.3); text-decoration:none;" onmouseover="this.style.color='rgba(255,255,255,0.6)'" onmouseout="this.style.color='rgba(255,255,255,0.3)'">Privacy Policy</a>
+        <a href="#" style="font-size:0.8rem; color:rgba(255,255,255,0.3); text-decoration:none;" onmouseover="this.style.color='rgba(255,255,255,0.6)'" onmouseout="this.style.color='rgba(255,255,255,0.3)'">Terms of Service</a>
+        <a href="#" style="font-size:0.8rem; color:rgba(255,255,255,0.3); text-decoration:none;" onmouseover="this.style.color='rgba(255,255,255,0.6)'" onmouseout="this.style.color='rgba(255,255,255,0.3)'">Security</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script>
+  // ── Sticky navbar scroll shadow ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 10) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  }, { passive: true });
+
+  // ── Mobile hamburger ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const ham1 = document.getElementById('ham-1');
+  const ham2 = document.getElementById('ham-2');
+  const ham3 = document.getElementById('ham-3');
+  let menuOpen = false;
+
+  hamburger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    hamburger.setAttribute('aria-expanded', menuOpen);
+    if (menuOpen) {
+      mobileMenu.classList.add('open');
+      ham1.style.transform = 'translateY(6px) rotate(45deg)';
+      ham2.style.opacity = '0';
+      ham3.style.transform = 'translateY(-6px) rotate(-45deg)';
+    } else {
+      mobileMenu.classList.remove('open');
+      ham1.style.transform = '';
+      ham2.style.opacity = '';
+      ham3.style.transform = '';
+    }
+  });
+
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menuOpen = false;
+      mobileMenu.classList.remove('open');
+      ham1.style.transform = '';
+      ham2.style.opacity = '';
+      ham3.style.transform = '';
+    });
+  });
+
+  // ── Scroll reveal ──
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ── Counter animation ──
+  function animateCounter(el) {
+    const target = parseInt(el.getAttribute('data-target'));
+    const suffix = el.getAttribute('data-suffix') || '';
+    if (isNaN(target)) return; // skip text-based ones like "< 2hrs"
+
+    const duration = 1200;
+    const start = performance.now();
+
+    function update(time) {
+      const elapsed = time - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * target);
+      el.textContent = current + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.counter[data-target]').forEach(el => counterObserver.observe(el));
+
+  // ── FAQ Accordion ──
+  document.querySelectorAll('.faq-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+      });
+
+      // Open clicked if it was closed
+      if (!isOpen) {
+        item.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // ── UTM Passthrough ──
+  (function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+    const utmData = {};
+
+    utmKeys.forEach(key => {
+      const val = urlParams.get(key);
+      if (val) {
+        utmData[key] = val;
+        try { sessionStorage.setItem(key, val); } catch(e) {}
+      } else {
+        try {
+          const stored = sessionStorage.getItem(key);
+          if (stored) utmData[key] = stored;
+        } catch(e) {}
+      }
+    });
+
+    window.scyrampUtm = utmData;
+
+    // Attach hidden fields to all forms on submit
+    document.querySelectorAll('form').forEach(form => {
+      form.addEventListener('submit', () => {
+        Object.entries(utmData).forEach(([key, val]) => {
+          const input = document.createElement('input');
+          input.type = 'hidden';
+          input.name = key;
+          input.value = val;
+          form.appendChild(input);
+        });
+      }, { once: false });
+    });
+  })();
+
+  // ── Form submission handler ──
+  function handleFormSubmit(event, formSource) {
+    event.preventDefault();
+    const form = event.target;
+    const data = new FormData(form);
+
+    // Add UTM data
+    const utmData = window.scyrampUtm || {};
+    Object.entries(utmData).forEach(([key, val]) => data.set(key, val));
+
+    // Add source
+    data.set('form_source', formSource);
+    data.set('campaign', 'spring-switch-2024');
+    data.set('variant', 'option-4-bento-modern');
+
+    // Log for dev (replace with real endpoint)
+    const payload = Object.fromEntries(data.entries());
+    console.log('[Scyramp] Form submitted:', payload);
+
+    // Show success state
+    const btn = form.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      You're in! Check your email.
+    `;
+    btn.style.background = '#10b981';
+    btn.style.cursor = 'default';
+    btn.disabled = true;
+
+    // Reset fields
+    form.querySelectorAll('input').forEach(input => {
+      input.value = '';
+      input.style.borderColor = '#10b981';
+    });
+
+    // TODO: Replace with actual API call, e.g.:
+    // fetch('/api/spring-switch', { method: 'POST', body: JSON.stringify(payload), headers: { 'Content-Type': 'application/json' } });
+  }
+
+  // ── Smooth scroll offset (account for sticky nav + banner) ──
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      const offset = 80;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  // ── Bento card tilt on hover (subtle 3D) ──
+  document.querySelectorAll('.stat-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = (e.clientX - cx) / (rect.width / 2);
+      const dy = (e.clientY - cy) / (rect.height / 2);
+      card.style.transform = `translateY(-4px) perspective(400px) rotateX(${-dy * 4}deg) rotateY(${dx * 4}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+</script>
+
+</body>
+</html>
