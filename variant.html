@@ -1446,29 +1446,21 @@
     data.set('campaign', 'spring-switch-2024');
     data.set('variant', 'option-4-bento-modern');
 
-    // Log for dev (replace with real endpoint)
-    const payload = Object.fromEntries(data.entries());
-    console.log('[Scyramp] Form submitted:', payload);
-
-    // Show success state
-    const btn = form.querySelector('button[type="submit"]');
-    const originalText = btn.innerHTML;
-    btn.innerHTML = `
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-      You're in! Check your email.
-    `;
-    btn.style.background = '#10b981';
-    btn.style.cursor = 'default';
-    btn.disabled = true;
-
-    // Reset fields
-    form.querySelectorAll('input').forEach(input => {
-      input.value = '';
-      input.style.borderColor = '#10b981';
+    // Redirect to trial signup with UTM params as query string
+    const redirectUrl = new URL('https://app.scyramp.com/signup');
+    const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    utmKeys.forEach(key => {
+      if (utmData[key]) redirectUrl.searchParams.set(key, utmData[key]);
     });
 
-    // TODO: Replace with actual API call, e.g.:
-    // fetch('/api/spring-switch', { method: 'POST', body: JSON.stringify(payload), headers: { 'Content-Type': 'application/json' } });
+    // Visual feedback before redirect
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) {
+      btn.textContent = 'Redirecting...';
+      btn.disabled = true;
+    }
+
+    window.location.href = redirectUrl.toString();
   }
 
   // ── Smooth scroll offset (account for sticky nav + banner) ──

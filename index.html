@@ -886,27 +886,21 @@
       const formData = new FormData(form);
       const data = Object.fromEntries(formData.entries());
 
-      // TODO: Replace with actual form submission endpoint
-      // Example: fetch('/api/signup', { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'application/json' } })
-      console.log('[Scyramp] Form submitted:', data);
+      // Redirect to trial signup with UTM params as query string
+      const redirectUrl = new URL('https://app.scyramp.com/signup');
+      const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+      utmKeys.forEach(key => {
+        if (utmParams[key]) redirectUrl.searchParams.set(key, utmParams[key]);
+      });
 
-      // Visual feedback on button
+      // Visual feedback on button before redirect
       const btn = form.querySelector('button[type="submit"]');
       if (btn) {
-        const originalText = btn.textContent;
         btn.textContent = 'Redirecting...';
         btn.disabled = true;
-        setTimeout(() => {
-          btn.textContent = originalText;
-          btn.disabled = false;
-        }, 2000);
       }
 
-      // Append UTMs to redirect URL if needed
-      // const baseRedirect = 'https://app.scyramp.com/signup';
-      // const redirectUrl = new URL(baseRedirect);
-      // Object.entries(data).forEach(([k, v]) => redirectUrl.searchParams.set(k, v));
-      // window.location.href = redirectUrl.toString();
+      window.location.href = redirectUrl.toString();
     }
 
     // ---- A/B VARIANT ACTIVATION (optional JS hook) ----
